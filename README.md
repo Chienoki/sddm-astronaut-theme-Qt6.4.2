@@ -4,8 +4,6 @@ It should work now for anyone who still using Qt6.4.2 or slightly newwer but old
 
 Clone this repository
 ```sh
-Bash
-
 sudo git clone -b main --depth 1 https://github.com/Chienoki/sddm-astronaut-theme-Qt6.4.2.git /usr/share/sddm/themes/sddm-astronaut-theme-qt64
 
 (Or pin to the release tag: replace -b main with -b v0.1.0.)
@@ -14,20 +12,15 @@ sudo git clone -b main --depth 1 https://github.com/Chienoki/sddm-astronaut-them
 
 Copy fonts to /usr/share/fonts/
 ```sh
-Bash
-
 sudo cp -r /usr/share/sddm/themes/sddm-astronaut-theme-qt64/Fonts/* /usr/share/fonts/
 ```
 Edit /etc/sddm.conf
 ```sh
-Bash
 echo "[Theme]
 Current=sddm-astronaut-theme-qt64" | sudo tee /etc/sddm.conf
 ```
 Edit /etc/sddm.conf.d/virtualkbd.conf
 ```sh
-Bash
-
 sudo mkdir -p /etc/sddm.conf.d
 echo "[General]
 InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
