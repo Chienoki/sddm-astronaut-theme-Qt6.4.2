@@ -1,7 +1,39 @@
 # sddm-astronaut-theme
 
-It should work now for anyone who still using Qt6.4.2 or slightly newwer but older than Qt6.8 environment, read the rest of descriptions below:
+It should work now for anyone who still using Qt6.4.2 or slightly newwer but older than Qt6.8:
 
+Clone this repository
+```sh
+Bash
+
+sudo git clone -b main --depth 1 https://github.com/Chienoki/sddm-astronaut-theme-Qt6.4.2.git /usr/share/sddm/themes/sddm-astronaut-theme-qt64
+
+(Or pin to the release tag: replace -b main with -b v0.1.0.)
+
+````
+
+Copy fonts to /usr/share/fonts/
+```sh
+Bash
+
+sudo cp -r /usr/share/sddm/themes/sddm-astronaut-theme-qt64/Fonts/* /usr/share/fonts/
+```
+Edit /etc/sddm.conf
+```sh
+Bash
+echo "[Theme]
+Current=sddm-astronaut-theme-qt64" | sudo tee /etc/sddm.conf
+```
+Edit /etc/sddm.conf.d/virtualkbd.conf
+```sh
+Bash
+
+sudo mkdir -p /etc/sddm.conf.d
+echo "[General]
+InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
+```
+
+read the rest of descrptions below:
 
 ![Stars](https://img.shields.io/github/stars/keyitdev/sddm-astronaut-theme?color=dd864a&labelColor=1b1b25&style=for-the-badge)
 ![Forks](https://img.shields.io/github/forks/keyitdev/sddm-astronaut-theme?color=bf616a&labelColor=1b1b25&style=for-the-badge)
@@ -112,25 +144,6 @@ sddm qt6-svg qt6-virtualkeyboard qt6-multimedia            # Void
 sddm qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia      # Fedora
 sddm-qt6 libQt6Svg6 qt6-virtualkeyboard qt6-virtualkeyboard-imports qt6-multimedia qt6-multimedia-imports        # OpenSUSE
 sddm qt6-svg-dev qml6-module-qtquick-virtualkeyboard qt6-multimedia-dev qml6-module-qtquick-controls qml6-module-qtquick-effects libxcb-cursor0 # Debian trixie (13.5)
-```
-
-2. Clone this repository
-```sh
-sudo git clone -b master --depth 1 https://github.com/keyitdev/sddm-astronaut-theme.git /usr/share/sddm/themes/sddm-astronaut-theme
-```
-3. Copy fonts to `/usr/share/fonts/`
-```sh
-sudo cp -r /usr/share/sddm/themes/sddm-astronaut-theme/Fonts/* /usr/share/fonts/
-```
-4. Edit `/etc/sddm.conf`
-```sh
-echo "[Theme]
-Current=sddm-astronaut-theme" | sudo tee /etc/sddm.conf
-```
-5. Edit `/etc/sddm.conf.d/virtualkbd.conf`
-```sh
-echo "[General]
-InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
 ```
 
 ## Selecting a theme
